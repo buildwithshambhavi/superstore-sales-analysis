@@ -61,9 +61,6 @@ Each row represents a single product-level transaction.
 02_data_validation.sql
 03_exploratory_data_analysis.sql
 
-
----
-
 ---
 
 ## 🔬 Advanced Analytical Queries (Window Functions & CTEs)
