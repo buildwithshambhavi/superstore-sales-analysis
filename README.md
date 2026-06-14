@@ -64,7 +64,72 @@ Each row represents a single product-level transaction.
 
 ---
 
+---
+
+## 🔬 Advanced Analytical Queries (Window Functions & CTEs)
+
+This section demonstrates advanced SQL capabilities including ranking functions, cumulative calculations, common table expressions (CTEs), and statistical distribution analysis.
+
+### Techniques Used
+
+| Technique | Purpose |
+|-----------|---------|
+| **RANK() OVER (PARTITION BY ...)** | Rank cities by profitability within each region |
+| **Common Table Expressions (CTE)** | Simplify complex multi-step calculations |
+| **SUM() OVER (ORDER BY ...)** | Calculate cumulative running totals |
+| **SUM() OVER ()** | Compute overall totals for contribution percentages |
+
+---
+
+### 📊 Analyses Performed
+
+#### 1️⃣ Regional City Profit Ranking (RANK + PARTITION BY)
+- Ranked all 531+ cities by total profit **within each region separately**
+- Identified the strongest profit centers per region:
+  - **East:** New York City ($62K profit) dominates the region
+  - **West:** Los Angeles ($30K), Seattle ($29K), San Francisco ($17K)
+  - **Central:** Detroit leads surprisingly despite region weakness
+  - **South:** Atlanta is the primary profit driver
+  
+#### 2️⃣ Top/Bottom 3 Cities Per Region (CTE + RANK Filtering)
+- Filtered ranked results to show only **top 3 performers** and **bottom 3 loss-makers** per region
+- Key loss findings:
+  - **Central:** Houston (-$10K), San Antonio (-$7K), Chicago (-$6.5K)
+  - **East:** Philadelphia (-$13.8K) — single worst city in East region
+  - **West:** Louisville (-$3.4K), Phoenix (-$2.8K)
+  
+#### 3️⃣ Profit Contribution % Using Window Function
+- Calculated each region's share of **total company profit** without subqueries:
+  - West: **37.86%**
+  - East: **31.96%**
+  - South: **16.32%**
+  - Central: **13.86%**
+
+#### 4️⃣ Cumulative Sales Analysis (Running Total)
+- Calculated **running total of sales** across regions ordered by performance
+- Shows how sales accumulate progressively from highest to lowest performing regions
+
+#### 5️⃣ Pareto (80/20) Profit Concentration Analysis ⭐
+- Applied Pareto principle to city-level profitability
+- **Critical Finding:** Only **17 cities (~3% of all cities)** generate approximately **80% of total company profit**
+- Profitability is heavily concentrated in major metro areas: NYC, LA, Seattle, San Francisco, Detroit
+- **Business Risk:** Company has significant geographic concentration risk — underperformance in these few cities would drastically impact overall profitability
+- Demonstrated understanding that dataset contains negative values causing cumulative % to exceed 100%
+
+---
+
+## 💡 Key Business Insights from Advanced Analysis
+
+| Insight | Impact |
+|---------|--------|
+| NYC generates more profit than bottom 50 cities combined | Extreme concentration risk |
+| Detroit outperforms expectations despite weak Central region | Hidden opportunity market |
+| Philadelphia's -$13.8K loss is worst in East | Requires urgent pricing review |
+| ~80% of profit from <3% of cities | Diversification needed |
+
+---
+
 ## 🚀 Next Steps
-- Advanced SQL Analysis (Window Functions, Ranking)
-- Power BI Dashboard Development
-- Business Recommendations & Final Reporting
+- Build interactive Power BI dashboard for executive reporting
+- Add visual KPI tracking and drill-down analysis
+- Publish final business summary report
